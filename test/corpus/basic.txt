@@ -1,0 +1,55 @@
+====
+Basic vernacular and proof
+====
+
+Require Import Coq.Init.Nat.
+
+Definition id_nat (n : nat) : nat := n.
+
+Lemma id_nat_ok : forall n : nat, id_nat n = n.
+Proof.
+  intros n.
+  reflexivity.
+Qed.
+
+---
+
+(source_file
+  (require
+    (qualid))
+  (definition
+    name: (identifier)
+    (binder
+      (explicit_binder
+        (identifier)
+        (term
+          (identifier))))
+    type: (term
+      (identifier))
+    body: (term
+      (identifier)))
+  (lemma
+    name: (identifier)
+    type: (term
+      (equality
+        (term
+          (forall_type
+            (typed_binder
+              (identifier)
+              (simple_term
+                (identifier)))
+            (term
+              (application
+                (simple_term
+                  (identifier))
+                (simple_term
+                  (identifier))))))
+        (term
+          (identifier)))))
+  (proof)
+  (tactic_sentence
+    (tactic)
+    (identifier))
+  (tactic_sentence
+    (tactic))
+  (proof_terminator))
